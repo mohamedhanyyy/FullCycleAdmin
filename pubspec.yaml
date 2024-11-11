@@ -1,0 +1,44 @@
+name: newflutter
+description: "A new Flutter project."
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+
+  cupertino_icons: ^1.0.8
+  flutter_bloc: ^8.1.6
+  flutter_screenutil: ^5.9.3
+  dio: ^5.7.0
+  flutter_svg: ^2.0.14
+  new_version_plus: ^0.0.12
+  fluttertoast: ^8.2.8
+  awesome_dialog: ^3.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+flutter:
+  uses-material-design: true
+
+
+  assets:
+    - assets/images/
+    - assets/icons/
+
+  fonts:
+
+    - family: Cairo
+      fonts:
+
+        - asset: assets/fonts/Cairo-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Cairo-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Cairo-Bold.ttf
+          weight: 700
