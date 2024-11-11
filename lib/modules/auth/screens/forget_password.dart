@@ -29,7 +29,7 @@ class ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-                Center(
+              Center(
                   child: CircleAvatar(
                       radius: 50,
                       backgroundColor: AppColors.primaryColor.withOpacity(.9),

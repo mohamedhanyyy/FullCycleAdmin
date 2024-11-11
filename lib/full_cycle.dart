@@ -22,7 +22,7 @@ class MyApp extends StatelessWidget {
           child: MaterialApp(
             darkTheme: AppThemes.darkTheme,
             theme: AppThemes.whiteTheme,
-            title: 'Full Cycle',
+            title: 'FullCycle',
             themeMode: PreferencesHelper.getTheme == 'light'
                 ? ThemeMode.light
                 : ThemeMode.dark,
