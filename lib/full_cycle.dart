@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:newflutter/modules/login/screens/login_screen.dart';
 
 import 'package:newflutter/services/shared_preferences/preferences_helper.dart';
 import 'package:newflutter/shared/functions/general_functions.dart';
 import 'package:newflutter/shared/themes/app_theme.dart';
 import 'package:newflutter/services/navigation/navigation.dart';
+
+import 'modules/auth/screens/login_screen.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});

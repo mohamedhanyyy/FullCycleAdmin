@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:newflutter/modules/auth/screens/forget_password.dart';
+import 'package:newflutter/modules/auth/screens/register_screen.dart';
+import 'package:newflutter/services/navigation/navigation.dart';
 import 'package:newflutter/shared/widgets/custom_button.dart';
 import 'package:newflutter/shared/widgets/custom_pawword_text_field.dart';
 import 'package:newflutter/shared/widgets/custom_text_field.dart';
@@ -23,6 +26,7 @@ class _LoginScreenState extends State<LoginScreen> {
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
               const SizedBox(height: 100),
@@ -45,6 +49,21 @@ class _LoginScreenState extends State<LoginScreen> {
                 controller: passwordController,
                 hintText: 'كلمة المرور',
               ),
+              const SizedBox(height: 10),
+              GestureDetector(
+                  onTap: () {
+                    AppNavigation.navigateReplacement(
+                        const ForgotPasswordScreen());
+                  },
+                  child: const Text(
+                    "نسيت كلمة المرور؟ ",
+                    style: TextStyle(
+                        decoration: TextDecoration.underline,
+                        color: Colors.green,
+                        fontSize: 15,
+                        fontFamily: AppConstants.fontFamily,
+                        fontWeight: FontWeight.w700),
+                  )),
               const SizedBox(height: 24),
               CustomElevatedButton(
                 onTap: () {},
@@ -52,7 +71,9 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               const SizedBox(height: 16),
               GestureDetector(
-                  onTap: () {},
+                  onTap: () {
+                    AppNavigation.navigateReplacement(RegisterScreen());
+                  },
                   child: RichText(
                     text: const TextSpan(
                         style: TextStyle(
@@ -65,7 +86,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           TextSpan(
                             text: 'انشاء حساب',
                             style: TextStyle(
-                              fontFamily: AppConstants.fontFamily,
+                                fontFamily: AppConstants.fontFamily,
                                 color: Colors.green,
                                 fontSize: 12,
                                 fontWeight: FontWeight.w500),
