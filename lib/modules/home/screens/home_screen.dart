@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:newflutter/core/resources/colors.dart';
 
 import '../../main/screens/main_screen.dart';
+import '../../profile/screens/account_screen.dart';
 
 
 class HomeScreen extends StatefulWidget {
@@ -15,10 +16,10 @@ class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
 
   final List<Widget> _screens = [
-    MainScreen(),
-    Text(""),
-    Text(""),
-    Text(""),
+    const MainScreen(),
+    const Text(""),
+    const Text(""),
+    const AccountScreen(),
   ];
 
   // Update the selected index
@@ -52,10 +53,10 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
         currentIndex: _selectedIndex,
-        selectedLabelStyle: TextStyle(
+        selectedLabelStyle: const TextStyle(
           color: AppColors.primaryColor,
         ),
-        unselectedLabelStyle:TextStyle(
+        unselectedLabelStyle:const TextStyle(
           color: Colors.grey
         ) ,
         // fixedColor: Colors.red,

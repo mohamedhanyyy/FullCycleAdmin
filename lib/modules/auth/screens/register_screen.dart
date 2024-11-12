@@ -4,7 +4,6 @@ import 'package:newflutter/shared/widgets/custom_button.dart';
  import 'package:newflutter/shared/widgets/custom_text_field.dart';
 
 import '../../../core/const/app_consts.dart';
-import '../../../shared/widgets/custom_pawword_text_field.dart';
 import 'login_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -72,7 +71,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               const SizedBox(height: 16),
               GestureDetector(
                 onTap: () {
-                  AppNavigation.navigateReplacement(LoginScreen());
+                  AppNavigation.navigateReplacement(const LoginScreen());
                 },
                 child: RichText(
                   text: const TextSpan(

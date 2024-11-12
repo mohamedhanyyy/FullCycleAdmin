@@ -32,7 +32,7 @@ class MyApp extends StatelessWidget {
             debugShowCheckedModeBanner: false,
 
             navigatorKey: AppNavigation.navigatorKey,
-            home: LoginScreen(),
+            home: const LoginScreen(),
           ),
         );
       },

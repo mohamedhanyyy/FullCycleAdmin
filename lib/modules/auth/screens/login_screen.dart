@@ -71,7 +71,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
               CustomElevatedButton(
                 onTap: () {
-                  AppNavigation.navigateReplacement(HomeScreen());
+                  AppNavigation.navigateReplacement(const HomeScreen());
                 },
                 buttonText: 'تسجيل الدخول',
               ),
