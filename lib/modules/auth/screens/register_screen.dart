@@ -51,14 +51,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 hintText: 'البريد الإلكتروني',
               ),
               const SizedBox(height: 16),
-              CustomPasswordTextField(
-                controller: passwordController,
-                hintText: 'كلمة المرور',
+              CustomTextField(
+                controller: emailController,
+                hintText: 'رقم الهوية',
+                maxLines: 10,
               ),
               const SizedBox(height: 16),
-              CustomPasswordTextField(
-                controller: confirmPasswordController,
-                hintText: 'تأكيد كلمة المرور',
+              CustomTextField(
+                controller: emailController,
+                hintText: 'رقم الجوال',
+                maxLines: 10,
               ),
               const SizedBox(height: 24),
               CustomElevatedButton(

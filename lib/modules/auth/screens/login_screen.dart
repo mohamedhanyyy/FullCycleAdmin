@@ -1,18 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:newflutter/modules/auth/screens/forget_password.dart';
-import 'package:newflutter/modules/auth/screens/register_screen.dart';
+import 'package:newflutter/modules/home/screens/home_screen.dart';
 import 'package:newflutter/services/navigation/navigation.dart';
 import 'package:newflutter/shared/widgets/custom_button.dart';
-import 'package:newflutter/shared/widgets/custom_pawword_text_field.dart';
 import 'package:newflutter/shared/widgets/custom_text_field.dart';
 
-import '../../../core/const/app_consts.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
   @override
   _LoginScreenState createState() => _LoginScreenState();
+}
+
+class ErrorModl{
+  String? msg;
+  int ? statusCode;
 }
 
 class _LoginScreenState extends State<LoginScreen> {
@@ -42,57 +44,60 @@ class _LoginScreenState extends State<LoginScreen> {
               const SizedBox(height: 16),
               CustomTextField(
                 controller: nameController,
-                hintText: 'اسم المستخدم',
+                hintText: 'رقم الهوية',
               ),
-              const SizedBox(height: 16),
-              CustomPasswordTextField(
-                controller: passwordController,
-                hintText: 'كلمة المرور',
-              ),
+              // const SizedBox(height: 16),
+              // CustomTextField(
+              //   controller: nameController,
+              //   hintText: 'رقم الهوية',
+              // ),
               const SizedBox(height: 10),
-              GestureDetector(
-                  onTap: () {
-                    AppNavigation.navigateReplacement(
-                        const ForgotPasswordScreen());
-                  },
-                  child: const Text(
-                    "نسيت كلمة المرور؟ ",
-                    style: TextStyle(
-                        decoration: TextDecoration.underline,
-                        color: Colors.green,
-                        fontSize: 15,
-                        fontFamily: AppConstants.fontFamily,
-                        fontWeight: FontWeight.w700),
-                  )),
-              const SizedBox(height: 24),
+              // GestureDetector(
+              //     onTap: () {
+              //       AppNavigation.navigateReplacement(
+              //           const ForgotPasswordScreen());
+              //     },
+              //     child: const Text(
+              //       "نسيت كلمة المرور؟ ",
+              //       style: TextStyle(
+              //           decoration: TextDecoration.underline,
+              //           color: Colors.green,
+              //           fontSize: 15,
+              //           fontFamily: AppConstants.fontFamily,
+              //           fontWeight: FontWeight.w700),
+              //     )),
+              // const SizedBox(height: 24),
+              const SizedBox(height: 16),
+
               CustomElevatedButton(
-                onTap: () {},
+                onTap: () {
+                  AppNavigation.navigateReplacement(HomeScreen());
+                },
                 buttonText: 'تسجيل الدخول',
               ),
-              const SizedBox(height: 16),
-              GestureDetector(
-                  onTap: () {
-                    AppNavigation.navigateReplacement(RegisterScreen());
-                  },
-                  child: RichText(
-                    text: const TextSpan(
-                        style: TextStyle(
-                            color: Colors.grey,
-                            fontSize: 15,
-                            fontFamily: AppConstants.fontFamily,
-                            fontWeight: FontWeight.w700),
-                        text: 'ليس لديك حساب؟ ',
-                        children: [
-                          TextSpan(
-                            text: 'انشاء حساب',
-                            style: TextStyle(
-                                fontFamily: AppConstants.fontFamily,
-                                color: Colors.green,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w500),
-                          ),
-                        ]),
-                  )),
+              // GestureDetector(
+              //     onTap: () {
+              //       AppNavigation.navigateReplacement(RegisterScreen());
+              //     },
+              //     child: RichText(
+              //       text: const TextSpan(
+              //           style: TextStyle(
+              //               color: Colors.grey,
+              //               fontSize: 15,
+              //               fontFamily: AppConstants.fontFamily,
+              //               fontWeight: FontWeight.w700),
+              //           text: 'ليس لديك حساب؟ ',
+              //           children: [
+              //             TextSpan(
+              //               text: 'انشاء حساب',
+              //               style: TextStyle(
+              //                   fontFamily: AppConstants.fontFamily,
+              //                   color: Colors.green,
+              //                   fontSize: 12,
+              //                   fontWeight: FontWeight.w500),
+              //             ),
+              //           ]),
+              //     )),
             ],
           ),
         ),

@@ -17,19 +17,20 @@ class MyApp extends StatelessWidget {
       designSize: const Size(375, 812),
       useInheritedMediaQuery: true,
       builder: (context, _) {
+
         return GestureDetector(
           onTap: GeneralFunctions.hideKeyboard,
           child: MaterialApp(
+
             darkTheme: AppThemes.darkTheme,
             theme: AppThemes.whiteTheme,
             title: 'FullCycle',
+
             themeMode: PreferencesHelper.getTheme == 'light'
                 ? ThemeMode.light
                 : ThemeMode.dark,
             debugShowCheckedModeBanner: false,
-            // localizationsDelegates: context.localizationDelegates,
-            // supportedLocales: context.supportedLocales,
-            // locale: context.locale,
+
             navigatorKey: AppNavigation.navigatorKey,
             home: LoginScreen(),
           ),

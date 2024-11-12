@@ -5,9 +5,9 @@ import 'package:newflutter/shared/themes/palette.dart';
 import '../../core/resources/colors.dart';
 
 class AppThemes {
-  //white theme
   static ThemeData whiteTheme = ThemeData(
     hintColor: AppColors.primaryColor,
+
     dividerTheme: const DividerThemeData(color: Colors.transparent),
     fontFamily: 'Cairo',
     primaryColor: AppColors.primaryColor,
