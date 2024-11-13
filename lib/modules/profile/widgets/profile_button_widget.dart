@@ -8,10 +8,10 @@ class ProfileButton extends StatelessWidget {
 
   const ProfileButton(
       {super.key,
-      required this.imagePath,
+      required this.icon,
       required this.text,
       required this.onTap});
-  final String imagePath;
+  final  IconData icon;
   final String text;
   final Function onTap;
 
@@ -33,11 +33,11 @@ class ProfileButton extends StatelessWidget {
             children: [
               CircleAvatar(
                 backgroundColor: AppColors.primaryColor,
-                child: SvgPicture.asset(imagePath),
+                child: Icon(icon,color: AppColors.whiteColor,),
               ),
-              const SizedBox(width: 5),
+              const SizedBox(width: 10),
               Text(
-                text,
+                text
                ),
               const Spacer(),
               SvgPicture.asset('assets/icons/profileArrow.svg')

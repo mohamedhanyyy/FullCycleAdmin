@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:newflutter/services/shared_preferences/preferences_helper.dart';
@@ -16,21 +16,17 @@ class MyApp extends StatelessWidget {
     return ScreenUtilInit(
       designSize: const Size(375, 812),
       useInheritedMediaQuery: true,
-      builder: (context, _) {
-
+      builder: (context, cont) {
         return GestureDetector(
           onTap: GeneralFunctions.hideKeyboard,
           child: MaterialApp(
-
             darkTheme: AppThemes.darkTheme,
             theme: AppThemes.whiteTheme,
             title: 'FullCycle',
-
             themeMode: PreferencesHelper.getTheme == 'light'
                 ? ThemeMode.light
                 : ThemeMode.dark,
             debugShowCheckedModeBanner: false,
-
             navigatorKey: AppNavigation.navigatorKey,
             home: const LoginScreen(),
           ),

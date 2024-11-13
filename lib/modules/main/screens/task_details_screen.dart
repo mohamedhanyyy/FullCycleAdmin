@@ -13,8 +13,7 @@ class TaskDetailsScreen extends StatelessWidget {
       ),
       body: SingleChildScrollView(
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
+           children: [
             // Image and Title Section
             Container(
               color: Colors.grey[200],
@@ -23,7 +22,7 @@ class TaskDetailsScreen extends StatelessWidget {
                 children: [
                   const CircleAvatar(
                     backgroundImage: NetworkImage(
-                        'https://via.placeholder.com/100'), // Add your image URL
+                        'https://www.eventbookings.com/wp-content/uploads/2024/01/Different-Types-of-Events-in-2024-Which-is-Right-for-You.jpg'), // Add your image URL
                     radius: 40,
                   ),
                   const SizedBox(width: 16.0),
@@ -72,21 +71,23 @@ class TaskDetailsScreen extends StatelessWidget {
                   ),
                   Column(
                     children: [
-                      Text('بداية الفترة'),
-                      Text('06:00 م',
+                      Text('نهاية الفترة'),
+                      Text(':00 م',
                           style: TextStyle(fontWeight: FontWeight.bold)),
                     ],
                   ),
                   Column(
                     children: [
-                      Text('نهاية الفترة'),
-                      Text('02:00 ص',
+                      Text('بداية الفترة'),
+                      Text('06:00 ص',
                           style: TextStyle(fontWeight: FontWeight.bold)),
                     ],
                   ),
+
                   Column(
                     children: [
                       Text('المبلغ المتوقع'),
+
                       Text('200.00',
                           style: TextStyle(fontWeight: FontWeight.bold)),
                     ],

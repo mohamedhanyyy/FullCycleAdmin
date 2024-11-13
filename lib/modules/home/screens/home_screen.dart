@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:newflutter/core/resources/colors.dart';
+import 'package:newflutter/modules/calender/screens/calender_screen.dart';
 
 import '../../main/screens/main_screen.dart';
 import '../../profile/screens/account_screen.dart';
-
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -17,8 +17,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   final List<Widget> _screens = [
     const MainScreen(),
-    const Text(""),
-    const Text(""),
+    CustomCalendar(year: 2022,month: 9,),
     const AccountScreen(),
   ];
 
@@ -32,7 +31,6 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
       body: _screens[_selectedIndex],
       bottomNavigationBar: BottomNavigationBar(
         items: const <BottomNavigationBarItem>[
@@ -45,9 +43,6 @@ class _HomeScreenState extends State<HomeScreen> {
             label: 'مهماتي',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.chat),
-            label: 'المحادثات',
-          ), BottomNavigationBarItem(
             icon: Icon(Icons.person),
             label: 'حسابي',
           ),
@@ -56,9 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
         selectedLabelStyle: const TextStyle(
           color: AppColors.primaryColor,
         ),
-        unselectedLabelStyle:const TextStyle(
-          color: Colors.grey
-        ) ,
+        unselectedLabelStyle: const TextStyle(color: Colors.grey),
         // fixedColor: Colors.red,
 
         type: BottomNavigationBarType.fixed,

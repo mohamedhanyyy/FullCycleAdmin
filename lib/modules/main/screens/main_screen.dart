@@ -25,7 +25,12 @@ class MainScreenState extends State<MainScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(''),
+        actions: const [
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20),
+            child: Text('اهلا بك محمد هاني'),
+          ),
+        ],
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -91,20 +96,26 @@ class MainScreenState extends State<MainScreen> {
               ],
             ),
             const SizedBox(height: 20),
-            const Text("مهمات اليوم"),
-            const SizedBox(height: 30),
-            ListView.builder(
-              itemBuilder: (context, index) {
-                return TaskWidget(index: index);
-              },
-              shrinkWrap: true,
-              itemCount: 3,
+            Text(
+                "فترات اليوم ${DateTime.now().day}-${DateTime.now().month}-${DateTime.now().year}"),
+            const SizedBox(height: 10),
+            Expanded(
+              child: GridView.builder(
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 10,
+                    mainAxisSpacing: 10,
+                    mainAxisExtent: 180),
+                itemBuilder: (context, index) {
+                  return TaskWidget(index: index);
+                },
+                shrinkWrap: true,
+                itemCount: 6,
+              ),
             )
           ],
         ),
       ),
     );
   }
-
-
 }

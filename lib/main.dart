@@ -4,21 +4,17 @@ import 'package:newflutter/services/shared_preferences/preferences_helper.dart';
 import 'package:newflutter/shared/functions/general_functions.dart';
 import 'package:newflutter/full_cycle.dart';
 
+// import 'package:easy_localization/easy_localization.dart';
 import 'shared/functions/restart_app.dart';
 
-void main() {
-  WidgetsFlutterBinding.ensureInitialized();
+Future<void> main() async {
+   WidgetsFlutterBinding.ensureInitialized();
   DioHelper.init();
   GeneralFunctions.setPreferredOrientation();
 
   PreferencesHelper.init().then((_) {
     runApp(
-      Directionality(
-        textDirection: TextDirection.ltr,
-        child: const RestartWidget(
-          child: MyApp(),
-        ),
-      ),
+      RestartWidget(child: MyApp()),
     );
   });
 }

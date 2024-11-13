@@ -31,8 +31,9 @@ class _LoginScreenState extends State<LoginScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
+
               const SizedBox(height: 100),
-              Image.asset('assets/images/logo.png', height: 80),
+              Center(child: Image.asset('assets/images/cycle.png', height: 80)),
               const SizedBox(height: 16),
               const Text(
                 'تسجيل الدخول',
@@ -50,7 +51,7 @@ class _LoginScreenState extends State<LoginScreen> {
               // CustomTextField(
               //   controller: nameController,
               //   hintText: 'رقم الهوية',
-              // ),
+              //),
               const SizedBox(height: 10),
               // GestureDetector(
               //     onTap: () {

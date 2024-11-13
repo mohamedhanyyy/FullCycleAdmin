@@ -27,12 +27,12 @@ class _AccountScreenState extends State<AccountScreen> {
         backgroundColor: AppColors.whiteColor,
         title: const Padding(
             padding: EdgeInsets.symmetric(horizontal: 13.0),
-            child: Text('personal account')),
+            child: Text('المعلومات الشخصية')),
         actions: const [
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 20),
             child: InkWell(
-              child: Text('complete info'),
+              child: Text('إكمال المعلومات'),
             ),
           )
         ],
@@ -61,69 +61,58 @@ class _AccountScreenState extends State<AccountScreen> {
                 ),
               ],
             ),
-            Padding(
-              padding: const EdgeInsets.only(top: 16, bottom: 4),
+            const Padding(
+              padding: EdgeInsets.only(top: 16, bottom: 4),
               child: Text(
-                ' ${"user"} ${PreferencesHelper.getName}',
+                ' محمد هاني',
               ),
             ),
 
             if (!PreferencesHelper.isVisitor) ...[
+
               ProfileButton(
-                  imagePath: 'assets/icons/wallet.svg',
-                  text: 'my wallet',
-                  onTap: () {
-                    // AppNavigation.navigate(const WalletScreen());
-                  }),
-              ProfileButton(
-                  imagePath: 'assets/icons/carr.svg',
-                  text: 'My car',
-                  onTap: () {
-                    // AppNavigation.navigate(UserCarsScreen(addOrder: false));
-                  }),
-              ProfileButton(
-                  imagePath: 'assets/icons/marker.svg',
-                  text: 'saved locations',
+                  icon: Icons.location_city,
+                  text: 'مواقعي المحفوظة',
                   onTap: () {
                     // AppNavigation.navigate(const UserAddressesScreen());
                   }),
 
               ProfileButton(
-                  imagePath: 'assets/icons/notiff.svg',
-                  text: 'notification',
+                  icon: Icons.notification_add,
+                  text: 'الاشعارات',
                   onTap: () {
                     // AppNavigation.navigate(NotificationsScreen(
                     //   hasBackButton: true,
                     // ));
                   }),
               ProfileButton(
-                  imagePath: 'assets/icons/settings.svg',
-                  text: 'Settings',
+                  icon: Icons.settings,
+                  text: 'الإعدادات',
                   onTap: () {
                     // AppNavigation.navigate(const SettingsScreen());
                   }),
             ] else
               ProfileButton(
-                  imagePath: 'assets/icons/person.svg',
-                  text: 'login',
+                  icon: Icons.login,
+                  text: 'تسجيل الدخول',
                   onTap: () {
                     AppNavigation.navigateOffAll(const LoginScreen());
                   }),
             ProfileButton(
-                imagePath: 'assets/icons/problem.svg',
-                text: 'help',
+                icon: Icons.info,
+                text: 'المساعدة',
                 onTap: () {
                   // AppNavigation.navigate(ComplainsScreen());
                 }),
             ProfileButton(
-                imagePath: 'assets/icons/likebook.svg',
-                text: 'privacy policy',
+                icon: Icons.policy,
+                text: 'سياسة الخصوصية',
                 onTap: () {
                   // AppNavigation.navigate(PrivacyPolicyScreen());
                 }),
             ProfileButton(
-                imagePath: 'assets/icons/info.svg',
-                text: 'knowoctops',
+                icon: Icons.info_outline,
+                text: 'تعرف عنَا',
                 onTap: () async {
                   // if (await launchUrl(
                   //   Uri.parse('https://okhtboot.com/home'),
@@ -133,32 +122,25 @@ class _AccountScreenState extends State<AccountScreen> {
                   //       'Could not launch https://okhtboot.com/home');
                   // }
                 }),
-            if (!PreferencesHelper.isVisitor) ...[
-              ProfileButton(
-                  imagePath: 'assets/icons/trash.svg',
-                  text: 'delete account',
-                  onTap: () {
-                    // buildAwesomeDialog().show();
-                  }),
-            ],
+
             Padding(
                 padding: const EdgeInsets.only(bottom: 120, top: 10),
                 child: CustomElevatedButton(
                   borderColor: Colors.red,
-                  color: AppColors.pinkColor,
+                  color: Colors.red,
                   fontColor: AppColors.whiteColor,
                   padding: 16,
                   onTap: () {
                     PreferencesHelper.logOut();
                     RestartWidget.restartApp();
                   },
-                  buttonText: 'logout',
+                  buttonText: 'تسجيل الخروج',
                   widget: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       SvgPicture.asset('assets/icons/logout.svg'),
                       const SizedBox(width: 8),
-                      const Text('logout', ),
+                      const Text('تسجيل الخروج', ),
                     ],
                   ),
                 )),

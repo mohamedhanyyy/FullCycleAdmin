@@ -11,7 +11,7 @@ class TaskWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: (){
+      onTap: () {
         AppNavigation.navigate(const TaskDetailsScreen());
       },
       child: Container(
@@ -19,61 +19,78 @@ class TaskWidget extends StatelessWidget {
             color: AppColors.primaryColor.withOpacity(.1),
             borderRadius: BorderRadius.circular(10)),
         padding: const EdgeInsets.all(10),
-        margin: const EdgeInsets.only(bottom: 10),
+        // margin: const EdgeInsets.only(bottom: 10),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            Text(
-              "مهمة ${index + 1}",
-              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+            Card(
+              margin: EdgeInsets.zero,
+              elevation: 1,
+              color: AppColors.whiteColor,
+              shape: RoundedRectangleBorder(
+                  side: const BorderSide(color: AppColors.primaryColor),
+                  borderRadius: BorderRadius.circular(10)),
+              child: const Padding(
+                padding: EdgeInsets.all(10),
+                child: Row(
+                  children: [
+                    Text("9:00 AM", style: TextStyle(fontSize: 12)),
+                    SizedBox(
+                      width: 20,
+                    ),
+                    Text("فترة البداية ", style: TextStyle(fontSize: 12)),
+                    Icon(Icons.access_alarm),
+                  ],
+                ),
+              ),
             ),
             const SizedBox(height: 10),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Card(
-                  margin: EdgeInsets.zero,
-                  elevation: 1,
-                  color: AppColors.whiteColor,
-                  shape: RoundedRectangleBorder(
-                      side: const BorderSide(color: AppColors.primaryColor),
-                      borderRadius: BorderRadius.circular(10)),
-                  child: const Padding(
-                    padding: EdgeInsets.all(10),
-                    child: Row(
-                      children: [
-                        Text("9:00 AM", style: TextStyle(fontSize: 12)),
-                        SizedBox(
-                          width: 20,
-                        ),
-                        Text("فترة النهاية", style: TextStyle(fontSize: 12)),
-                        Icon(Icons.access_alarm),
-                      ],
+            Card(
+              margin: EdgeInsets.zero,
+              elevation: 1,
+              color: AppColors.whiteColor,
+              shape: RoundedRectangleBorder(
+                  side: const BorderSide(color: AppColors.primaryColor),
+                  borderRadius: BorderRadius.circular(10)),
+              child: const Padding(
+                padding: EdgeInsets.all(10),
+                child: Row(
+                  children: [
+                    Text("9:00 AM", style: TextStyle(fontSize: 12)),
+                    SizedBox(
+                      width: 20,
                     ),
-                  ),
+                    Text("فترة النهاية ", style: TextStyle(fontSize: 12)),
+                    Icon(Icons.access_alarm),
+                  ],
                 ),
-                Card(
-                  margin: EdgeInsets.zero,
-                  elevation: 1,
-                  color: AppColors.whiteColor,
-                  shape: RoundedRectangleBorder(
-                      side: const BorderSide(color: AppColors.primaryColor),
-                      borderRadius: BorderRadius.circular(10)),
-                  child: const Padding(
-                    padding: EdgeInsets.all(10),
-                    child: Row(
-                      children: [
-                        Text("9:00 AM", style: TextStyle(fontSize: 12)),
-                        SizedBox(
-                          width: 20,
-                        ),
-                        Text("فترة البداية ", style: TextStyle(fontSize: 12)),
-                        Icon(Icons.access_alarm),
-                      ],
-                    ),
-                  ),
+              ),
+            ),
+            const SizedBox(height: 10),
+
+            Card(
+              margin: const EdgeInsets.symmetric(horizontal: 0),
+              elevation: 1,
+
+              color: AppColors.whiteColor,
+              shape: RoundedRectangleBorder(
+                  side: const BorderSide(color: AppColors.primaryColor),
+                  borderRadius: BorderRadius.circular(10)),
+              child: const Padding(
+                padding: EdgeInsets.all(10),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.monetization_on,color: Colors.green,),
+
+                    Text("  ربح 200 ريال", style: TextStyle(fontSize: 12)),
+
+
+
+
+
+                  ],
                 ),
-              ],
+              ),
             ),
           ],
         ),
