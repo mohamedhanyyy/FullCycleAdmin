@@ -5,7 +5,7 @@ class CustomCalendar extends StatefulWidget {
   final int year;
   final int month;
 
-  CustomCalendar({required this.year, required this.month});
+  CustomCalendar({super.key, required this.year, required this.month});
 
   @override
   _CustomCalendarState createState() => _CustomCalendarState();

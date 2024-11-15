@@ -15,84 +15,61 @@ class TaskWidget extends StatelessWidget {
         AppNavigation.navigate(const TaskDetailsScreen());
       },
       child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 5),
+
         decoration: BoxDecoration(
             color: AppColors.primaryColor.withOpacity(.1),
             borderRadius: BorderRadius.circular(10)),
         padding: const EdgeInsets.all(10),
-        // margin: const EdgeInsets.only(bottom: 10),
-        child: Column(
+         child: Column(
           children: [
+              Text("مهمة ${index+1}"),
+            Card(
+              margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 10),
+              elevation: 1,
+              color: AppColors.whiteColor,
+              shape: RoundedRectangleBorder(
+                  side:
+                      BorderSide(color: AppColors.primaryColor.withOpacity(.5)),
+                  borderRadius: BorderRadius.circular(10)),
+              child: const Padding(
+                padding: EdgeInsets.all(10),
+                child: Row(
+                  children: [
+                    Text("فترة البداية: ", style: TextStyle(fontSize: 10)),
+                   Spacer(),
+                    Icon(Icons.access_alarm,size: 15),
+                    SizedBox(width: 5),
+
+                    Text("9:00 صباحاً", style: TextStyle(fontSize: 10)),
+
+                  ],
+                ),
+              ),
+            ),
             Card(
               margin: EdgeInsets.zero,
               elevation: 1,
               color: AppColors.whiteColor,
               shape: RoundedRectangleBorder(
-                  side: const BorderSide(color: AppColors.primaryColor),
+                  side:
+                      BorderSide(color: AppColors.primaryColor.withOpacity(.5)),
                   borderRadius: BorderRadius.circular(10)),
               child: const Padding(
                 padding: EdgeInsets.all(10),
                 child: Row(
                   children: [
-                    Text("9:00 AM", style: TextStyle(fontSize: 12)),
-                    SizedBox(
-                      width: 20,
-                    ),
-                    Text("فترة البداية ", style: TextStyle(fontSize: 12)),
-                    Icon(Icons.access_alarm),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(height: 10),
-            Card(
-              margin: EdgeInsets.zero,
-              elevation: 1,
-              color: AppColors.whiteColor,
-              shape: RoundedRectangleBorder(
-                  side: const BorderSide(color: AppColors.primaryColor),
-                  borderRadius: BorderRadius.circular(10)),
-              child: const Padding(
-                padding: EdgeInsets.all(10),
-                child: Row(
-                  children: [
-                    Text("9:00 AM", style: TextStyle(fontSize: 12)),
-                    SizedBox(
-                      width: 20,
-                    ),
-                    Text("فترة النهاية ", style: TextStyle(fontSize: 12)),
-                    Icon(Icons.access_alarm),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(height: 10),
-
-            Card(
-              margin: const EdgeInsets.symmetric(horizontal: 0),
-              elevation: 1,
-
-              color: AppColors.whiteColor,
-              shape: RoundedRectangleBorder(
-                  side: const BorderSide(color: AppColors.primaryColor),
-                  borderRadius: BorderRadius.circular(10)),
-              child: const Padding(
-                padding: EdgeInsets.all(10),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(Icons.monetization_on,color: Colors.green,),
-
-                    Text("  ربح 200 ريال", style: TextStyle(fontSize: 12)),
-
-
-
-
+                    Text("فترة النهاية:", style: TextStyle(fontSize: 10)),
+                    Spacer(),
+                    Icon(Icons.access_alarm,size: 15),
+                    SizedBox(width: 5),
+                    Text("12:00 مساء", style: TextStyle(fontSize: 10)),
 
                   ],
                 ),
               ),
             ),
-          ],
+           ],
         ),
       ),
     );

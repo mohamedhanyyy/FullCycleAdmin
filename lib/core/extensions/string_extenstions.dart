@@ -34,6 +34,16 @@ extension StringExtenstions on String {
       return null;
     }
   }
+  String? cardValidator(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'رقم الهوية مطلوب' ;
+    } else if (value.length < 10) {
+      return 'ادخل رقم الهوية بشكل صحيح' ;
+    } else {
+      return null;
+    }
+  }
+
 
   String? passwordValidator(String? value) {
      const String pattern = r'^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*?&]{8,}$';

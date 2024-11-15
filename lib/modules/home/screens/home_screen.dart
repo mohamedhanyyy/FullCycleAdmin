@@ -17,12 +17,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
   final List<Widget> _screens = [
     const MainScreen(),
-    CustomCalendar(year: 2022,month: 9,),
+    CustomCalendar(year: 2024,month: 11),
     const AccountScreen(),
   ];
 
-  // Update the selected index
-  void _onItemTapped(int index) {
+   void _onItemTapped(int index) {
     setState(() {
       _selectedIndex = index;
     });
@@ -40,7 +39,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.task),
-            label: 'مهماتي',
+            label: 'التقويم',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person),
@@ -52,8 +51,6 @@ class _HomeScreenState extends State<HomeScreen> {
           color: AppColors.primaryColor,
         ),
         unselectedLabelStyle: const TextStyle(color: Colors.grey),
-        // fixedColor: Colors.red,
-
         type: BottomNavigationBarType.fixed,
         unselectedItemColor: Colors.grey,
         selectedItemColor: AppColors.primaryColor,
