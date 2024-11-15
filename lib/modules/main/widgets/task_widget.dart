@@ -23,7 +23,14 @@ class TaskWidget extends StatelessWidget {
         padding: const EdgeInsets.all(10),
          child: Column(
           children: [
-              Text("مهمة ${index+1}"),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.check_box,color: Colors.green),
+                  const SizedBox(width: 5),
+                  Text("مهمة ${index+1}"),
+                ],
+              ),
             Card(
               margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 10),
               elevation: 1,

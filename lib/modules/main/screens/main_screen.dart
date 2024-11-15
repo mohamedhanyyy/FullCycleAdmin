@@ -35,12 +35,12 @@ class MainScreenState extends State<MainScreen> {
               child: RichText(
                   text: TextSpan(
                       text: 'حياك الله محمد هاني',
-                      style: primary14W400,
+                      style: primary16W400,
                       children: [
                     TextSpan(
                       text:
                           '  (${DateTime.now().day}-${DateTime.now().month}-${DateTime.now().year})',
-                      style: primary12W400,
+                      style: primary14W400,
                     )
                   ]))),
         ),
@@ -127,7 +127,7 @@ class MainScreenState extends State<MainScreen> {
               const Text('فترة اليوم', style: primary16W500),
               Container(
                 margin: const EdgeInsets.symmetric(vertical: 10),
-                padding: EdgeInsets.all(10),
+                padding: const EdgeInsets.all(10),
                 width: double.infinity,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),

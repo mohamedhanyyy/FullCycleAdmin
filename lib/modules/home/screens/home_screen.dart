@@ -17,7 +17,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   final List<Widget> _screens = [
     const MainScreen(),
-    CustomCalendar(year: 2024,month: 11),
+    CustomCalendar(initialYear: DateTime.now().year, initialMonth: DateTime.now().month ),
     const AccountScreen(),
   ];
 

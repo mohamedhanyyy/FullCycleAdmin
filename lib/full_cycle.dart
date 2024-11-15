@@ -1,6 +1,5 @@
  import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import 'package:newflutter/services/shared_preferences/preferences_helper.dart';
 import 'package:newflutter/shared/functions/general_functions.dart';
 import 'package:newflutter/shared/themes/app_theme.dart';
@@ -22,7 +21,7 @@ class MyApp extends StatelessWidget {
           child: MaterialApp(
             darkTheme: AppThemes.darkTheme,
             theme: AppThemes.whiteTheme,
-            title: 'FullCycle',
+            title: 'FullCycle',locale: Locale('ar'),
             themeMode: PreferencesHelper.getTheme == 'light'
                 ? ThemeMode.light
                 : ThemeMode.dark,
