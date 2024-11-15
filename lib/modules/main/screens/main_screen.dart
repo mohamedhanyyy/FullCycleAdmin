@@ -127,7 +127,7 @@ class MainScreenState extends State<MainScreen> {
               const Text('فترة اليوم', style: primary16W500),
               Container(
                 margin: const EdgeInsets.symmetric(vertical: 10),
-                padding: EdgeInsets.all(10),
+                padding: const EdgeInsets.all(10),
                 width: double.infinity,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),

@@ -1,44 +1,95 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-class CustomCalendar extends StatefulWidget {
-  final int year;
-  final int month;
+import '../widgets/day_widget.dart';
 
-  CustomCalendar({super.key, required this.year, required this.month});
+class CustomCalendar extends StatefulWidget {
+  final int initialYear;
+  final int initialMonth;
+
+  const CustomCalendar({
+    super.key,
+    required this.initialYear,
+    required this.initialMonth,
+  });
 
   @override
   _CustomCalendarState createState() => _CustomCalendarState();
 }
 
 class _CustomCalendarState extends State<CustomCalendar> {
+  late int currentYear;
+  late int currentMonth;
   List<DateTime> days = [];
 
   @override
   void initState() {
     super.initState();
-    days = _generateDaysInMonth(widget.year, widget.month);
+    currentYear = widget.initialYear;
+    currentMonth = widget.initialMonth;
+    days = _generateDaysInMonth(currentYear, currentMonth);
   }
 
   List<DateTime> _generateDaysInMonth(int year, int month) {
     int daysInMonth = DateUtils.getDaysInMonth(year, month);
     return List<DateTime>.generate(
       daysInMonth,
-          (index) => DateTime(year, month, index + 1),
+      (index) => DateTime(year, month, index + 1),
     );
+  }
+
+  void _goToPreviousMonth() {
+
+    if(DateTime.now().year<=2024 && DateTime.now().month>=currentMonth)
+      {
+        return;
+      }
+      setState(() {
+      if (currentMonth == 1) {
+        currentMonth = 12;
+        currentYear -= 1;
+      } else {
+        currentMonth -= 1;
+      }
+      days = _generateDaysInMonth(currentYear, currentMonth);
+    });
+  }
+
+  void _goToNextMonth() {
+    setState(() {
+      if (currentMonth == 12) {
+        currentMonth = 1;
+        currentYear += 1;
+      } else {
+        currentMonth += 1;
+      }
+      days = _generateDaysInMonth(currentYear, currentMonth);
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(DateFormat.yMMMM().format(DateTime(widget.year, widget.month))),
+        centerTitle: true,
+        title: Text(
+            DateFormat.yMMMM().format(DateTime(currentYear, currentMonth))),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.chevron_left),
+            onPressed: _goToPreviousMonth,
+          ),
+          IconButton(
+            icon: const Icon(Icons.chevron_right),
+            onPressed: _goToNextMonth,
+          ),
+        ],
       ),
       body: Padding(
         padding: const EdgeInsets.all(8.0),
         child: GridView.builder(
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 4, // Number of days per row
+            crossAxisCount: 4,
             childAspectRatio: 0.7,
             crossAxisSpacing: 8.0,
             mainAxisSpacing: 8.0,
@@ -46,71 +97,14 @@ class _CustomCalendarState extends State<CustomCalendar> {
           itemCount: days.length,
           itemBuilder: (context, index) {
             DateTime date = days[index];
-               return DayWidget(
-                date: date,
-                times: const ['12:00 PM', '04:00 PM'], // Example time slots
-                price: '100.00', // Example price
-              );
-
-
+            return DayWidget(
+              date: date,
+              times: const ['12:00 PM', '04:00 PM'], // Example time slots
+              price: '100.00', //
+              // Example price
+            );
           },
         ),
-      ),
-    );
-  }
-}
-
-class DayWidget extends StatelessWidget {
-  final DateTime date;
-  final List<String> times;
-  final String price;
-
-  const DayWidget({
-    Key? key,
-    required this.date,
-    required this.times,
-    required this.price,
-  }) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.grey.shade300),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          const SizedBox(height: 20,),
-          Text(
-            DateFormat('MM/dd').format(date),
-            style: const TextStyle(fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 8),
-          if(date.day%2==0)
-         ...[
-           for (var time in times)
-             Text(
-               time,
-               style: const TextStyle(fontSize: 12),
-             ),
-           const SizedBox(height: 8),
-           Text(
-             'ريال $price',
-             style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold,
-             color: Colors.green),
-           ),
-         ]
-
-          else
-            ...[
-              const SizedBox(height: 20),
-              const Text("لا يوجد مهام")
-            ]
-        ],
       ),
     );
   }

@@ -1,5 +1,6 @@
  import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:newflutter/modules/home/screens/home_screen.dart';
 
 import 'package:newflutter/services/shared_preferences/preferences_helper.dart';
 import 'package:newflutter/shared/functions/general_functions.dart';
@@ -28,7 +29,7 @@ class MyApp extends StatelessWidget {
                 : ThemeMode.dark,
             debugShowCheckedModeBanner: false,
             navigatorKey: AppNavigation.navigatorKey,
-            home: const LoginScreen(),
+            home: const HomeScreen(),
           ),
         );
       },
