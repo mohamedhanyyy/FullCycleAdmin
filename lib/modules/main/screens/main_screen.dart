@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:newflutter/core/resources/styles.dart';
-import 'package:newflutter/modules/main/widgets/task_widget.dart';
-
 import '../../../core/resources/colors.dart';
 
 class MainScreen extends StatefulWidget {

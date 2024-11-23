@@ -25,7 +25,7 @@ class _TasksWidgetState extends State<TasksWidget> {
   @override
   void initState() {
     super.initState();
-    for (String element in tasks) {
+    for (int i=0;i<tasks.length;i++) {
       tasksStatus.add(false);
     }
   }
