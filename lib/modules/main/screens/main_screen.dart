@@ -107,17 +107,17 @@ class MainScreenState extends State<MainScreen> {
                   ),
                 ],
               ),
-              const SizedBox(height: 20),
-              const Text("مهام اليوم ", style: primary18W500),
-              const SizedBox(height: 10),
-              ListView.builder(
-                itemBuilder: (context, index) {
-                  return TaskWidget(index: index);
-                },
-                shrinkWrap: true,
-                itemCount: 4,
-                physics: const BouncingScrollPhysics(),
-              ),
+              // const SizedBox(height: 20),
+              // const Text("مهام اليوم ", style: primary18W500),
+              // const SizedBox(height: 10),
+              // ListView.builder(
+              //   itemBuilder: (context, index) {
+              //     return TaskWidget( );
+              //   },
+              //   shrinkWrap: true,
+              //   itemCount: 4,
+              //   physics: const BouncingScrollPhysics(),
+              // ),
               const SizedBox(height: 40),
               const Text('فترة اليوم', style: primary18W500),
               Container(
