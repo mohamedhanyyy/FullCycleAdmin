@@ -6,10 +6,9 @@ import 'package:newflutter/full_cycle.dart';
 import 'shared/functions/restart_app.dart';
 
 Future<void> main() async {
-   WidgetsFlutterBinding.ensureInitialized();
+  WidgetsFlutterBinding.ensureInitialized();
   DioHelper.init();
   GeneralFunctions.setPreferredOrientation();
-
   PreferencesHelper.init().then((_) {
     runApp(
       const RestartWidget(child: MyApp()),

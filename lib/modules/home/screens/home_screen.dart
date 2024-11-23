@@ -29,32 +29,35 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: _screens[_selectedIndex],
-      bottomNavigationBar: BottomNavigationBar(
-        items: const <BottomNavigationBarItem>[
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'الرئيسية',
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Scaffold(
+        body: _screens[_selectedIndex],
+        bottomNavigationBar: BottomNavigationBar(
+          items: const <BottomNavigationBarItem>[
+            BottomNavigationBarItem(
+              icon: Icon(Icons.home),
+              label: 'الرئيسية',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.task),
+              label: 'التقويم',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.person),
+              label: 'حسابي',
+            ),
+          ],
+          currentIndex: _selectedIndex,
+          selectedLabelStyle: const TextStyle(
+            color: AppColors.primaryColor,
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.task),
-            label: 'التقويم',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: 'حسابي',
-          ),
-        ],
-        currentIndex: _selectedIndex,
-        selectedLabelStyle: const TextStyle(
-          color: AppColors.primaryColor,
+          unselectedLabelStyle: const TextStyle(color: Colors.grey),
+          type: BottomNavigationBarType.fixed,
+          unselectedItemColor: Colors.grey,
+          selectedItemColor: AppColors.primaryColor,
+          onTap: _onItemTapped, // Set the new index on tap
         ),
-        unselectedLabelStyle: const TextStyle(color: Colors.grey),
-        type: BottomNavigationBarType.fixed,
-        unselectedItemColor: Colors.grey,
-        selectedItemColor: AppColors.primaryColor,
-        onTap: _onItemTapped, // Set the new index on tap
       ),
     );
   }

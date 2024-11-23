@@ -108,45 +108,40 @@ class MainScreenState extends State<MainScreen> {
                 ],
               ),
               const SizedBox(height: 20),
-              const Text("مهام اليوم ", style: primary16W500),
+              const Text("مهام اليوم ", style: primary18W500),
               const SizedBox(height: 10),
-              SizedBox(
-                height: 150,
-                child: ListView.builder(
-                  itemExtent: 200,
-                  scrollDirection: Axis.horizontal,
-                  itemBuilder: (context, index) {
-                    return TaskWidget(index: index);
-                  },
-                  shrinkWrap: true,
-                  itemCount: 4,
-                  physics: const BouncingScrollPhysics(),
-                ),
+              ListView.builder(
+                itemBuilder: (context, index) {
+                  return TaskWidget(index: index);
+                },
+                shrinkWrap: true,
+                itemCount: 4,
+                physics: const BouncingScrollPhysics(),
               ),
-              const SizedBox(height: 10),
-              const Text('فترة اليوم', style: primary16W500),
+              const SizedBox(height: 40),
+              const Text('فترة اليوم', style: primary18W500),
               Container(
                 margin: const EdgeInsets.symmetric(vertical: 10),
                 padding: const EdgeInsets.all(10),
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                      color: AppColors.primaryColor
-                  )
-                ),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: AppColors.primaryColor)),
                 child: const Column(
                   children: [
                     Text(" من الساعة 9 صباحا  -  حتي الساعة 12 صباحا"),
-                   SizedBox(height: 20),
-                     Row(
+                    SizedBox(height: 20),
+                    Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.monetization_on_outlined,color: Colors.green),
-
-                        Text("الربح الكلي",style: primary14W500),
+                        Icon(Icons.monetization_on_outlined,
+                            color: Colors.green),
+                        Text("الربح الكلي", style: primary14W500),
                         SizedBox(width: 5),
-                        Text('200 ريال',style: primary18W500,)
+                        Text(
+                          '200 ريال',
+                          style: primary18W500,
+                        )
                       ],
                     )
                   ],
