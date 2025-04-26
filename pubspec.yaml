@@ -1,15 +1,11 @@
 name: newflutter
 description: "A new Flutter project."
-version: 1.0.0+1
-
+version: 1.0.0+2
 environment:
   sdk: ^3.5.4
-
 dependencies:
   flutter:
     sdk: flutter
-
-
   cupertino_icons: ^1.0.8
   flutter_bloc: ^8.1.6
   flutter_screenutil: ^5.9.3
@@ -26,8 +22,7 @@ flutter_launcher_icons:
   android: "launcher_icon"
   ios: true
   image_path: "assets/images/cycle.png"
-  min_sdk_android: 21 # android min sdk min:16, default 21
-
+  min_sdk_android: 21
   flutter_test:
     sdk: flutter
   flutter_lints: ^4.0.0
@@ -44,7 +39,6 @@ flutter:
 
     - family: Cairo
       fonts:
-
         - asset: assets/fonts/Cairo-Regular.ttf
           weight: 400
         - asset: assets/fonts/Cairo-Medium.ttf

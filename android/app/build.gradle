@@ -31,7 +31,7 @@ android {
     if (flutterVersionName == null) {
         flutterVersionName = '1.2'
     }
-    namespace = "com.abdallah.orphans"
+    namespace = "com.abdallah.fullcycle"
     ndkVersion = "25.1.8937393"
     compileSdk = 35
     compileOptions {
@@ -46,7 +46,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.abdallah.orphans"
+        applicationId = "com.abdallah.fullcycle"
         minSdk = 23
         targetSdk = flutter.targetSdkVersion
         versionCode = flutterVersionCode
