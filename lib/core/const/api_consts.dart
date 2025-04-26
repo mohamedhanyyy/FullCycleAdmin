@@ -1,6 +1,9 @@
 abstract class EndPoints {
-  static const String baseUrl = 'https://system.okhtboot.com/api/user/';
+  static const String baseUrl = 'https://api.mshware.com/api/';
 
-  static const String login = 'get_code';
-  static const String register = 'register';
+  static const String login = 'login';
+  static const String sendOTP = 'otp';
+  static const String getEvents = 'Event/GetAllActiveEvents';
+  static const String checkIn = 'CandidateAttendance/CheckIn';
+  static const String refreshToken = 'refreshToken';
 }

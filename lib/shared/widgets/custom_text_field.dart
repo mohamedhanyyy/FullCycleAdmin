@@ -1,5 +1,4 @@
  import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../core/resources/colors.dart';
 import '../../core/resources/styles.dart';
@@ -12,10 +11,10 @@ class CustomTextField extends StatelessWidget {
   final int? maxLines;
   final Color? fillColor;
   final Color borderColor;
-  final String? prefixIcon;
+  final IconData? prefixIcon;
   final double borderRadius;
   final double? hintFontSize;
-  final String? suffixIcon;
+  final IconData? suffixIcon;
   final TextInputType keyboardType;
   final String? Function(String?)? validator;
   final void Function(String)? onChanged;
@@ -58,13 +57,13 @@ class CustomTextField extends StatelessWidget {
         prefixIcon: prefixIcon != null
             ? Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: SvgPicture.asset(prefixIcon!),
+                child:  Icon(prefixIcon!),
               )
             :const SizedBox(width: 10),
         suffixIcon: suffixIcon != null
             ? Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: SvgPicture.asset(suffixIcon!),
+                child: Icon(suffixIcon!),
               )
             : const SizedBox(width: 10),
         enabledBorder: OutlineInputBorder(

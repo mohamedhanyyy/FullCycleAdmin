@@ -14,8 +14,8 @@ void errorHandler(response) {
   } else if (response.statusCode == 500) {
     CustomSnackBars.showErrorToast(title: 'serverError' );
   } else if (response.statusCode == 401) {
-    PreferencesHelper.preferences?.remove('token');
-    PreferencesHelper.preferences?.remove('keepMeLogged');
+    CacheHelper.preferences.remove('token');
+    CacheHelper.preferences.remove('keepMeLogged');
     AwesomeDialog(
             context: AppNavigation.navigatorKey.currentContext!,
             title: 'unAuthorizedError' ,

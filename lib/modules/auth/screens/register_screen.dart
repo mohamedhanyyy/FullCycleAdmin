@@ -3,8 +3,7 @@ import 'package:newflutter/services/navigation/navigation.dart';
 import 'package:newflutter/shared/widgets/custom_button.dart';
  import 'package:newflutter/shared/widgets/custom_text_field.dart';
 
-import '../../../core/const/app_consts.dart';
-import 'login_screen.dart';
+ import 'login_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -78,15 +77,13 @@ class RegisterScreenState extends State<RegisterScreen> {
                     style: TextStyle(
                         color: Colors.grey,
                         fontSize: 15,
-                        fontFamily: AppConstants.fontFamily,
-                        fontWeight: FontWeight.w700),
+                         fontWeight: FontWeight.w700),
                     text: 'لديك حساب بالفعل؟ ',
                     children: [
                       TextSpan(
                         text: 'تسجيل الدخول',
                         style: TextStyle(
-                          fontFamily: AppConstants.fontFamily,
-                          color: Colors.green,
+                           color: Colors.green,
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
                         ),

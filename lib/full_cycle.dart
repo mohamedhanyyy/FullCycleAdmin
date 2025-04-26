@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:newflutter/modules/home/screens/home_screen.dart';
+import 'package:newflutter/modules/events/cubit/events_cubit.dart';
+import 'package:newflutter/modules/events/screens/events_screen.dart';
 import 'package:newflutter/services/shared_preferences/preferences_helper.dart';
 import 'package:newflutter/shared/functions/general_functions.dart';
 import 'package:newflutter/shared/themes/app_theme.dart';
 import 'package:newflutter/services/navigation/navigation.dart';
 
+import 'modules/events/cubit/chechin_cubit.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -18,17 +21,19 @@ class MyApp extends StatelessWidget {
       builder: (context, cont) {
         return GestureDetector(
           onTap: GeneralFunctions.hideKeyboard,
-          child: MaterialApp(
-            darkTheme: AppThemes.darkTheme,
-            theme: AppThemes.whiteTheme,
-            title: 'FullCycle',
-            locale: const Locale('ar'),
-            themeMode: PreferencesHelper.getTheme == 'light'
-                ? ThemeMode.light
-                : ThemeMode.dark,
-            debugShowCheckedModeBanner: false,
-            navigatorKey: AppNavigation.navigatorKey,
-            home: const HomeScreen(),
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider<EventsCubit>(create: (context) => EventsCubit()),
+              BlocProvider<CheckinCubit>(create: (context) => CheckinCubit()),
+            ],
+            child: MaterialApp(
+              theme: AppThemes.whiteTheme,
+              title: 'الفعاليات',
+              debugShowCheckedModeBanner: false,
+              navigatorKey: AppNavigation.navigatorKey,
+              home:
+              CacheHelper.getToken == null ? const EventsScreen() : const EventsScreen(),
+            ),
           ),
         );
       },

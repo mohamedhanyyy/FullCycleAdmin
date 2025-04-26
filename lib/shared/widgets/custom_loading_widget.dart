@@ -27,7 +27,7 @@ class CustomLoadingButtonWidget extends StatelessWidget {
         elevation: 0,
         backgroundColor: AppColors.primaryColor,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12.r),
+          borderRadius: BorderRadius.circular(6.r),
         ),
       ),
       child: const CircularProgressIndicator.adaptive(),
