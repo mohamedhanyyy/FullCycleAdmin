@@ -28,7 +28,7 @@ class MyApp extends StatelessWidget {
             ],
             child: MaterialApp(
               theme: AppThemes.whiteTheme,
-              title: 'الفعاليات',
+              title: 'FC Admin',
               debugShowCheckedModeBanner: false,
               navigatorKey: AppNavigation.navigatorKey,
               home:

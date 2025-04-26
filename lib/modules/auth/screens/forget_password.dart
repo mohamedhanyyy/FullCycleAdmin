@@ -32,7 +32,7 @@ class ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               Center(
                   child: CircleAvatar(
                       radius: 50,
-                      backgroundColor: AppColors.primaryColor.withOpacity(.9),
+                      backgroundColor: AppColors.primaryColor.withValues(alpha:.9),
                       child: const Icon(
                         Icons.lock,
                         size: 50,
