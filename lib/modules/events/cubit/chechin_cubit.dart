@@ -12,11 +12,12 @@ class CheckinCubit extends Cubit<BaseCubitState> {
 
   EventDetailsModel ? eventDetailsModel;
 
-  Future<void> checkIn({required String id,required String eventId}) async {
+  Future<void> checkIn({required String id,required String eventId,required int zoneId}) async {
     emit(BaseCubitState.loading);
     final response = await DioHelper.postData(url: EndPoints.checkIn,data: {
       'eventId':eventId,
       "id":id,
+      'ZoneId':zoneId
     });
     if (response?.statusCode == 200) {
       eventDetailsModel=EventDetailsModel.fromJson(response?.data);

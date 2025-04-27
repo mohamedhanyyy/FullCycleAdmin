@@ -9,6 +9,7 @@ import 'package:newflutter/shared/themes/app_theme.dart';
 import 'package:newflutter/services/navigation/navigation.dart';
 
 import 'modules/events/cubit/chechin_cubit.dart';
+import 'modules/events/cubit/event_zone_cubit.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -23,6 +24,7 @@ class MyApp extends StatelessWidget {
           onTap: GeneralFunctions.hideKeyboard,
           child: MultiBlocProvider(
             providers: [
+              BlocProvider<EventZoneCubit>(create: (context) => EventZoneCubit()),
               BlocProvider<EventsCubit>(create: (context) => EventsCubit()),
               BlocProvider<CheckinCubit>(create: (context) => CheckinCubit()),
             ],

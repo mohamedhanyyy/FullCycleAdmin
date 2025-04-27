@@ -18,6 +18,7 @@ class CustomTextField extends StatelessWidget {
   final TextInputType keyboardType;
   final String? Function(String?)? validator;
   final void Function(String)? onChanged;
+  final void Function(String)? onSubmit;
   final TextInputAction textInputAction;
 
   const CustomTextField({
@@ -35,6 +36,7 @@ class CustomTextField extends StatelessWidget {
     this.keyboardType = TextInputType.text,
     this.validator,
     this.onChanged,
+    this.onSubmit,
     this.textInputAction = TextInputAction.done,
   });
 
@@ -42,6 +44,7 @@ class CustomTextField extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextFormField(
       maxLines: maxLines,
+      onFieldSubmitted: onSubmit,
       controller: controller,
       keyboardType: keyboardType,
       textInputAction: textInputAction,

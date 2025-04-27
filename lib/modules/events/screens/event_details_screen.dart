@@ -4,22 +4,23 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:newflutter/core/cubit/base_cubit_state.dart';
 import 'package:newflutter/core/resources/colors.dart';
 import 'package:newflutter/modules/events/cubit/chechin_cubit.dart';
-import 'package:newflutter/shared/widgets/custom_button.dart';
 import 'package:newflutter/shared/widgets/custom_loading_widget.dart';
 import 'package:newflutter/shared/widgets/custom_text_field.dart';
 
 class EventDetailsScreen extends StatefulWidget {
-  const EventDetailsScreen({super.key, required this.eventId});
+  const EventDetailsScreen({super.key, required this.eventId, required this.zoneId});
   final String eventId;
+  final int zoneId;
 
   @override
   State<EventDetailsScreen> createState() => _EventDetailsScreenState();
 }
 
 class _EventDetailsScreenState extends State<EventDetailsScreen> {
-  final idController =
-      TextEditingController(text: kDebugMode ? "2275661482" : null);
+  final idController = TextEditingController(text: kDebugMode ? "2275661482" : null);
+  final zoneController = TextEditingController(text: kDebugMode ? "7" : null);
 
+  final formKey = GlobalKey<FormState>();
   late CheckinCubit checkinCubit;
   @override
   void initState() {
@@ -34,87 +35,92 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
       textDirection: TextDirection.rtl,
       child: Scaffold(
         appBar: AppBar(title: const Text('تفاصيل الفاعلية')),
-        body: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 10),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 30),
-              const Text("برجاء ادخال الرقم التعريفي"),
-              const SizedBox(height: 10),
-              CustomTextField(
-                controller: idController,
-                keyboardType: TextInputType.number,
-                hintText: 'ادخل الرقم التعريفي',
-                validator: (val) {
-                  if (val!.isEmpty) {
-                    return 'برجاء ادخال الرقم التعريفي';
-                  }
-                  return null;
-                },
-              ),
-              const SizedBox(height: 20),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: BlocBuilder<CheckinCubit, BaseCubitState>(
-                    builder: (context, state) {
-                  if (state == BaseCubitState.loading) {
-                    return const CustomLoadingButtonWidget();
-                  }
-                  return CustomElevatedButton(
-                    onTap: () {
+        body: Form(
+          key: formKey,
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 30),
+                const Text("برجاء ادخال الرقم التعريفي"),
+                const SizedBox(height: 10),
+                CustomTextField(
+                  onSubmit: (val) {
+                    if (formKey.currentState!.validate()) {
                       context.read<CheckinCubit>().checkIn(
-                          id: idController.text, eventId: widget.eventId);
-                    },
-                    buttonText: 'انضمام',
-                  );
-                }),
-              ),
-              BlocBuilder<CheckinCubit, BaseCubitState>(
-                  builder: (context, state) {
-                final event = context.read<CheckinCubit>().eventDetailsModel;
-                if (state == BaseCubitState.done) {
-                  return Container(
-                    margin: const EdgeInsets.only(top: 50),
-                    padding: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(
-                      border: Border.all(color: AppColors.primaryColor),
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            const Text('الاسم:'),
-                            Text('${event?.name}')
-                          ],
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 30),
-                          child: Row(
+                          zoneId: 7,
+                          id: idController.text,
+                          eventId: widget.eventId);
+                    }
+                  },
+                  controller: idController,
+                  keyboardType: TextInputType.number,
+                  hintText: 'ادخل الرقم التعريفي',
+                  validator: (val) {
+                    if (val!.isEmpty) {
+                      return 'برجاء ادخال الرقم التعريفي';
+                    }
+                    return null;
+                  },
+                ),
+                const SizedBox(height: 20),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: BlocBuilder<CheckinCubit, BaseCubitState>(
+                      builder: (context, state) {
+                    if (state == BaseCubitState.loading) {
+                      return const CustomLoadingWidget();
+                    }
+                    return SizedBox.shrink();
+                  }),
+                ),
+                BlocBuilder<CheckinCubit, BaseCubitState>(
+                    builder: (context, state) {
+                  final event = context.read<CheckinCubit>().eventDetailsModel;
+                  if (state == BaseCubitState.done) {
+                    return Container(
+                      margin: const EdgeInsets.only(top: 50),
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        border: Border.all(color: AppColors.primaryColor),
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              const Text('المنطقة:'),
-                              Text('${event?.zone}')
+                              const Text('الاسم:'),
+                              Text('${event?.name}')
                             ],
                           ),
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            const Text('الموقع:'),
-                            Text('${event?.postion}')
-                          ],
-                        ),
-                      ],
-                    ),
-                  );
-                }
-                return const SizedBox.shrink();
-              }),
-            ],
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 30),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                const Text('المنطقة:'),
+                                Text('${event?.zone}')
+                              ],
+                            ),
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              const Text('الموقع:'),
+                              Text('${event?.postion}')
+                            ],
+                          ),
+                        ],
+                      ),
+                    );
+                  }
+                  return const SizedBox.shrink();
+                }),
+              ],
+            ),
           ),
         ),
       ),

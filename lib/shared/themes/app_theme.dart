@@ -44,7 +44,6 @@ class AppThemes {
       iconTheme: IconThemeData(size: 13.sp),
       titleSpacing: 0,
       elevation: 0,
-      backgroundColor: AppColors.whiteColor,
     ),
     secondaryHeaderColor: AppColors.whiteColor,
     highlightColor: Colors.transparent,
@@ -56,49 +55,4 @@ class AppThemes {
     ).copyWith(surface: AppColors.whiteColor),
   );
   //dark theme
-  static ThemeData darkTheme = ThemeData(
-    dividerTheme: const DividerThemeData(color: Colors.transparent),
-    fontFamily: 'Cairo',
-    primaryColor: AppColors.whiteColor,
-    scaffoldBackgroundColor: AppColors.blackColor,
-    cardColor: AppColors.blackColor,
-    splashColor: Colors.transparent,
-    hintColor: AppColors.whiteColor,
-    textTheme: const TextTheme(
-        titleLarge: TextStyle(
-          color: Colors.white,
-          fontFamily: 'Cairo',
-        ),
-        titleMedium: TextStyle(
-          color: Colors.white,
-        ),
-        titleSmall: TextStyle(
-          color: Colors.white,
-          fontFamily: 'Cairo',
-        ),
-        bodyLarge: TextStyle(
-          color: Colors.white,
-        ),
-        bodyMedium: TextStyle(
-          color: Colors.white,
-        ),
-        bodySmall: TextStyle(
-          color: Colors.white,
-        )),
-    appBarTheme: AppBarTheme(
-      iconTheme: IconThemeData(size: 13.sp),
-      titleSpacing: 0,
-      elevation: 0,
-      backgroundColor: AppColors.blackColor,
-    ),
-    secondaryHeaderColor: AppColors.blackColor,
-    highlightColor: Colors.black,
-    textSelectionTheme:
-
-        const TextSelectionThemeData(cursorColor: AppColors.primaryColor),
-    hoverColor: Colors.transparent,
-    colorScheme: ColorScheme.fromSwatch(
-      primarySwatch: Palette.kToDark,
-    ).copyWith(surface: AppColors.blackColor),
-  );
-}
+ }

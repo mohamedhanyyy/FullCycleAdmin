@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:newflutter/core/cubit/base_cubit_state.dart';
 import 'package:newflutter/core/resources/colors.dart';
 import 'package:newflutter/modules/events/cubit/events_cubit.dart';
-import 'package:newflutter/modules/events/screens/event_details_screen.dart';
+import 'package:newflutter/modules/events/screens/zones_screen.dart';
 import 'package:newflutter/services/navigation/navigation.dart';
 import 'package:newflutter/shared/widgets/custom_loading_widget.dart';
 
@@ -29,6 +29,7 @@ class EventsScreenState extends State<EventsScreen> {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
+
         title: const Text('الفعاليات'),
       ),
       body: BlocBuilder<EventsCubit, BaseCubitState>(builder: (context, state) {
@@ -39,7 +40,7 @@ class EventsScreenState extends State<EventsScreen> {
                 final event = eventsCubit.events[index];
                 return GestureDetector(
                   onTap: () {
-                    AppNavigation.navigate(EventDetailsScreen(eventId: event.id!));
+                    AppNavigation.navigate(ZonesSreen(id: event.id!));
                   },
                   child: Container(
                     margin: const EdgeInsets.only(bottom: 20),

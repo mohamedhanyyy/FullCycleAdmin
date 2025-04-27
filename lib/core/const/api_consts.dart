@@ -3,6 +3,7 @@ abstract class EndPoints {
 
   static const String login = 'login';
   static const String sendOTP = 'otp';
+  static const String getEventZone = 'Event/GetEventZone';
   static const String getEvents = 'Event/GetAllActiveEvents';
   static const String checkIn = 'CandidateAttendance/CheckIn';
   static const String refreshToken = 'refreshToken';
