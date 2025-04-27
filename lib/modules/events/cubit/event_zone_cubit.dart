@@ -11,12 +11,12 @@ class EventZoneCubit extends Cubit<BaseCubitState> {
 
   List<ZoneModel> zones = [];
 
-  Future<void> getEvents(String eventId) async {
+  Future<void> getZones(int eventId) async {
     emit(BaseCubitState.loading);
-    final response =
-        await DioHelper.getData(url: EndPoints.getEventZone, data: {
-      'eventId': eventId,
-    });
+    final response = await DioHelper.getData(
+      url: EndPoints.getEventZone,
+      query: {'eventId': eventId},
+    );
     if (response?.statusCode == 200) {
       zones =
           (response!.data as List).map((e) => ZoneModel.fromJson(e)).toList();

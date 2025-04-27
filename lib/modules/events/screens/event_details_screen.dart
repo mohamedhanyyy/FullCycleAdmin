@@ -49,7 +49,7 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                   onSubmit: (val) {
                     if (formKey.currentState!.validate()) {
                       context.read<CheckinCubit>().checkIn(
-                          zoneId: 7,
+                          zoneId: widget.zoneId,
                           id: idController.text,
                           eventId: widget.eventId);
                     }

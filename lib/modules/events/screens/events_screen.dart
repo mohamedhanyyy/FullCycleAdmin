@@ -29,7 +29,6 @@ class EventsScreenState extends State<EventsScreen> {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-
         title: const Text('الفعاليات'),
       ),
       body: BlocBuilder<EventsCubit, BaseCubitState>(builder: (context, state) {
@@ -40,7 +39,7 @@ class EventsScreenState extends State<EventsScreen> {
                 final event = eventsCubit.events[index];
                 return GestureDetector(
                   onTap: () {
-                    AppNavigation.navigate(ZonesSreen(id: event.id!));
+                    AppNavigation.navigate(ZonesSreen(id: int.parse(event.id!)));
                   },
                   child: Container(
                     margin: const EdgeInsets.only(bottom: 20),

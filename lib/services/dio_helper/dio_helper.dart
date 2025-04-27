@@ -40,15 +40,16 @@ class DioHelper {
   }
 
   static Future<Response?> getData(
-      {required String url, Map<String, dynamic>? data}) async {
+      {required String url, Map<String, dynamic>? data, Map<String, dynamic>? query}) async {
     String? token = CacheHelper.getToken;
     try {
       final response = await dio?.get(url,
           options: Options(headers: {'Authorization': 'Bearer $token'}),
-          data: data);
+          data: data,queryParameters: query);
       log('RESPONSE STATUS CODE:${response?.statusCode}');
       log('RESPONSE DATA:${response?.data}');
       log('RESPONSE REQUEST OPTIONS:${response?.requestOptions.data}');
+      log('RESPONSE QUERYY:${response?.requestOptions.queryParameters}');
 
       return response;
     } catch (e) {
