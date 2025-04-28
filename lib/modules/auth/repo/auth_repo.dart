@@ -23,13 +23,13 @@ class AuthRepo {
     return null;
   }
 
- static Future<UserModel?> login(String nationalId, String otp) async {
+  static Future<UserModel?> login(String nationalId, String otp) async {
     final response = await DioHelper.postData(url: EndPoints.login, data: {
       'nationalId': nationalId,
       'otp': otp,
-      "firebase_token":"data",
+      "firebase_token": "data",
       // "firebase_token":await FirebaseMessaging.instance.getToken(),
-      "device_name": Platform.isIOS?'ios':'android',
+      "device_name": Platform.isIOS ? 'ios' : 'android',
     });
     if (response?.statusCode == 200) {
       CustomSnackBars.showSuccessToast(title: 'تم تسجيل الدخول بنجاح');
@@ -48,10 +48,8 @@ class AuthRepo {
     });
 
     if (response?.statusCode == 200) {
-
-       CacheHelper.saveToken(token: '');
+      CacheHelper.saveToken(token: '');
       CacheHelper.saveRefreshToken(refreshToken: '');
-
     } else {
       errorHandler(response);
     }

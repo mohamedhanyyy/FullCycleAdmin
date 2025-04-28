@@ -7,6 +7,8 @@ import 'package:newflutter/modules/events/screens/zones_screen.dart';
 import 'package:newflutter/services/navigation/navigation.dart';
 import 'package:newflutter/shared/widgets/custom_loading_widget.dart';
 
+import '../widgets/logout_button.dart';
+
 class EventsScreen extends StatefulWidget {
   const EventsScreen({super.key});
 
@@ -30,6 +32,9 @@ class EventsScreenState extends State<EventsScreen> {
       appBar: AppBar(
         centerTitle: true,
         title: const Text('الفعاليات'),
+        actions: [
+          LogoutButton(),
+        ],
       ),
       body: BlocBuilder<EventsCubit, BaseCubitState>(builder: (context, state) {
         if (state == BaseCubitState.done) {

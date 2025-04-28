@@ -1,5 +1,5 @@
 class UserModel {
-  bool? status;
+  int? status;
   String? errNum;
   String? msg;
   User? user;

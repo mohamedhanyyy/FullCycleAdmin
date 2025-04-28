@@ -14,6 +14,7 @@ class CustomElevatedButton extends StatelessWidget {
   final Color? fontColor;
   final double? fontSize;
   final double? height;
+  final double? width;
   final Widget? widget;
   final double? padding;
   final Color? color;
@@ -24,6 +25,7 @@ class CustomElevatedButton extends StatelessWidget {
     required this.onTap,
     this.buttonText,
     this.borderRadius,
+    this.width,
     this.fontColor,
     this.widget,
     this.height,
@@ -38,11 +40,12 @@ class CustomElevatedButton extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: padding ?? 0),
       child: ElevatedButton(
+
         onPressed: () {
           onTap();
         },
         style: ElevatedButton.styleFrom(
-          minimumSize: Size.fromHeight(height??48.h),
+          minimumSize: Size(width??double.infinity,height??48.h),
           elevation: 0,
           backgroundColor: color ?? Theme.of(context).primaryColor,
           shape: RoundedRectangleBorder(

@@ -14,9 +14,8 @@ class LoginCubit extends Cubit<BaseCubitState> {
     emit(BaseCubitState.loading);
     final response = await AuthRepo.login(number, otp);
     if (response.runtimeType == UserModel) {
-      final user = response;
-      CacheHelper.saveToken(token: '');
-      CacheHelper.saveRefreshToken(refreshToken: '');
+       CacheHelper.saveToken(token: '${response?.user?.apiToken}');
+      CacheHelper.saveRefreshToken(refreshToken: '${response?.user?.apiToken}');
       emit(BaseCubitState.done);
 
       AppNavigation.navigateOffAll(const EventsScreen());

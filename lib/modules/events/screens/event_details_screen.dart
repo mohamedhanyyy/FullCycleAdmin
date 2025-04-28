@@ -7,6 +7,8 @@ import 'package:newflutter/modules/events/cubit/chechin_cubit.dart';
 import 'package:newflutter/shared/widgets/custom_loading_widget.dart';
 import 'package:newflutter/shared/widgets/custom_text_field.dart';
 
+import '../widgets/check_out_widget.dart';
+
 class EventDetailsScreen extends StatefulWidget {
   const EventDetailsScreen({super.key, required this.eventId, required this.zoneId});
   final String eventId;
@@ -34,7 +36,15 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        appBar: AppBar(title: const Text('تفاصيل الفاعلية')),
+        appBar: AppBar(title: const Text('تفاصيل الفاعلية'),
+        actions: [
+          CheckOutWidget(
+          zoneId: widget.zoneId,
+          eventId: widget.eventId,
+          id: idController.text,
+          )
+        ],
+        ),
         body: Form(
           key: formKey,
           child: SingleChildScrollView(
