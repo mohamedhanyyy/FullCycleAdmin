@@ -8,8 +8,6 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   GeneralFunctions.setPreferredOrientation();
   CacheHelper.init().then((_) {
-    runApp(
-      const RestartWidget(child: MyApp()),
-    );
+    runApp(const RestartWidget(child: MyApp()));
   });
 }
