@@ -22,53 +22,56 @@ class _VerificationScreenState extends State<VerificationScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        appBar: AppBar(title: const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20),
-          child: Text('ادخل رقم التحقق'),
-        )),
-        body: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              const SizedBox(height: 40),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Pinput(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  controller: controller,
-                  length: 4,
-                  validator: (val) {
-                    if (val?.isEmpty == true || val!.length < 4) {
-                      return 'برجاء ادخال رمز التحقق';
-                    }
-                    return null;
-                  },
-                ),
-              ),
-              const SizedBox(height: 20),
-              BlocBuilder<LoginCubit, BaseCubitState>(
-                  builder: (context, state) {
-                if (state == BaseCubitState.loading) {
-                  return const CustomLoadingButtonWidget();
-                }
-                return CustomElevatedButton(
-                  buttonText: 'تحقق',
-                  onTap: () {
-                    if (controller.length < 4) {
-                      return;
-                    }
-                    context
-                        .read<LoginCubit>()
-                        .login(widget.name, controller.text);
-                  },
-                );
-              })
-            ],
+    return Scaffold(
+
+      appBar: AppBar(title:
+        Align(
+          alignment: Alignment.topRight,
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20),
+            child: Text('ادخل رقم التحقق'),
           ),
+        )
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            const SizedBox(height: 40),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Pinput(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                controller: controller,
+                length: 4,
+                validator: (val) {
+                  if (val?.isEmpty == true || val!.length < 4) {
+                    return 'برجاء ادخال رمز التحقق';
+                  }
+                  return null;
+                },
+              ),
+            ),
+            const SizedBox(height: 20),
+            BlocBuilder<LoginCubit, BaseCubitState>(
+                builder: (context, state) {
+              if (state == BaseCubitState.loading) {
+                return const CustomLoadingButtonWidget();
+              }
+              return CustomElevatedButton(
+                buttonText: 'تحقق',
+                onTap: () {
+                  if (controller.length < 4) {
+                    return;
+                  }
+                  context
+                      .read<LoginCubit>()
+                      .login(widget.name, controller.text);
+                },
+              );
+            })
+          ],
         ),
       ),
     );

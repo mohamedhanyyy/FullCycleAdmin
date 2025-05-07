@@ -8,4 +8,5 @@ abstract class EndPoints {
   static const String checkIn = 'CandidateAttendance/CheckIn';
   static const String checkOut = 'CandidateAttendance/CheckOut';
   static const String refreshToken = 'refreshToken';
+  static const String eventStatistics = 'Event/GetEventStatistic';
 }

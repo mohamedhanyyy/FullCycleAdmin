@@ -9,14 +9,9 @@ import '../../../shared/widgets/custom_loading_widget.dart';
 import '../../../shared/widgets/custom_text_field.dart';
 import '../cubit/send_otp_cubit.dart';
 
-class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key});
+class LoginScreen extends StatelessWidget {
+  LoginScreen({super.key});
 
-  @override
-  LoginScreenState createState() => LoginScreenState();
-}
-
-class LoginScreenState extends State<LoginScreen> {
   final nationalId =
       TextEditingController(text: kDebugMode ? '2372133871' : null);
   final formKey = GlobalKey<FormState>();
@@ -45,7 +40,7 @@ class LoginScreenState extends State<LoginScreen> {
                   controller: nationalId,
                   hintText: 'رقم الهوية',
                   keyboardType: TextInputType.number,
-                  validator: (val) => val!.phoneValidator(val),
+                  validator: (val) => val!.idValidator(val),
                 ),
                 const SizedBox(height: 20),
                 BlocBuilder<SendOtpCubit, BaseCubitState>(
@@ -56,9 +51,7 @@ class LoginScreenState extends State<LoginScreen> {
                   return CustomElevatedButton(
                     onTap: () {
                       if (formKey.currentState!.validate()) {
-                        context
-                            .read<SendOtpCubit>()
-                            .sendOtp(nationalId.text);
+                        context.read<SendOtpCubit>().sendOtp(nationalId.text);
                       }
                     },
                     buttonText: 'تسجيل الدخول',

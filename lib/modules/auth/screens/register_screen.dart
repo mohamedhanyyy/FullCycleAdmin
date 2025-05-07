@@ -5,14 +5,10 @@ import 'package:newflutter/shared/widgets/custom_button.dart';
 
  import 'login_screen.dart';
 
-class RegisterScreen extends StatefulWidget {
-  const RegisterScreen({super.key});
+class RegisterScreen extends StatelessWidget {
+    RegisterScreen({super.key});
 
-  @override
-  RegisterScreenState createState() => RegisterScreenState();
-}
 
-class RegisterScreenState extends State<RegisterScreen> {
   final usernameController = TextEditingController();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
@@ -70,7 +66,7 @@ class RegisterScreenState extends State<RegisterScreen> {
               const SizedBox(height: 16),
               GestureDetector(
                 onTap: () {
-                  AppNavigation.navigateReplacement(const LoginScreen());
+                  AppNavigation.navigateReplacement(  LoginScreen());
                 },
                 child: RichText(
                   text: const TextSpan(

@@ -13,6 +13,7 @@ import 'package:newflutter/services/navigation/navigation.dart';
 
 import 'modules/events/cubit/chechin_cubit.dart';
 import 'modules/events/cubit/checkout_cubit.dart';
+import 'modules/events/cubit/event_stats_cubit.dart';
 import 'modules/events/cubit/event_zone_cubit.dart';
 
 class MyApp extends StatelessWidget {
@@ -33,6 +34,7 @@ class MyApp extends StatelessWidget {
               BlocProvider<CheckinCubit>(create: (context) => CheckinCubit()),
               BlocProvider<SendOtpCubit>(create: (context) => SendOtpCubit()),
               BlocProvider<LoginCubit>(create: (context) => LoginCubit()),
+              BlocProvider<EventStatsCubit>(create: (context) => EventStatsCubit()),
               BlocProvider<CheckOutCubit>(create: (context) => CheckOutCubit()),
             ],
             child: MaterialApp(
@@ -41,7 +43,7 @@ class MyApp extends StatelessWidget {
               debugShowCheckedModeBanner: false,
               navigatorKey: AppNavigation.navigatorKey,
               home:
-              CacheHelper.getToken == null ? const LoginScreen() : const EventsScreen(),
+              CacheHelper.getToken == null ?   LoginScreen() : const EventsScreen(),
             ),
           ),
         );

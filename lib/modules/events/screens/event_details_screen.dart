@@ -4,13 +4,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:newflutter/core/cubit/base_cubit_state.dart';
 import 'package:newflutter/core/resources/colors.dart';
 import 'package:newflutter/modules/events/cubit/chechin_cubit.dart';
+import 'package:newflutter/modules/events/cubit/event_stats_cubit.dart';
 import 'package:newflutter/shared/widgets/custom_loading_widget.dart';
 import 'package:newflutter/shared/widgets/custom_text_field.dart';
 
 import '../widgets/check_out_widget.dart';
 
 class EventDetailsScreen extends StatefulWidget {
-  const EventDetailsScreen({super.key, required this.eventId, required this.zoneId});
+  const EventDetailsScreen(
+      {super.key, required this.eventId, required this.zoneId});
   final String eventId;
   final int zoneId;
 
@@ -19,15 +21,19 @@ class EventDetailsScreen extends StatefulWidget {
 }
 
 class _EventDetailsScreenState extends State<EventDetailsScreen> {
-  final idController = TextEditingController(text: kDebugMode ? "2275661482" : null);
+  final idController =
+      TextEditingController(text: kDebugMode ? "2275661482" : null);
   final zoneController = TextEditingController(text: kDebugMode ? "7" : null);
 
   final formKey = GlobalKey<FormState>();
   late CheckinCubit checkinCubit;
+  late EventStatsCubit eventStatsCubit;
   @override
   void initState() {
     super.initState();
     checkinCubit = context.read<CheckinCubit>();
+    eventStatsCubit = context.read<EventStatsCubit>();
+    eventStatsCubit.getEventStats(widget.eventId);
     checkinCubit.deleteEvent();
   }
 
@@ -36,14 +42,15 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        appBar: AppBar(title: const Text('تفاصيل الفاعلية'),
-        actions: [
-          CheckOutWidget(
-          zoneId: widget.zoneId,
-          eventId: widget.eventId,
-          id: idController.text,
-          )
-        ],
+        appBar: AppBar(
+          title: const Text('تفاصيل الفاعلية'),
+          actions: [
+            CheckOutWidget(
+              zoneId: widget.zoneId,
+              eventId: widget.eventId,
+              id: idController.text,
+            )
+          ],
         ),
         body: Form(
           key: formKey,
@@ -53,6 +60,43 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(height: 30),
+                BlocBuilder<EventStatsCubit, BaseCubitState>(
+                    builder: (context, state) {
+                  if (state == BaseCubitState.loading) {
+                    return CustomLoadingWidget();
+                  }
+                  return Card(
+
+                    elevation: 6,
+                    shape: RoundedRectangleBorder(
+                      borderRadius:BorderRadius.circular(10),
+                      side: BorderSide(
+                        color: AppColors.primaryColor.withValues(alpha: .2)
+                      )
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 30),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          Column(
+                            children: [
+                              Text('عدد المشتركين'),
+                              Text('${eventStatsCubit.eventStatsModel?.inNumber}'),
+                            ],
+                          ),
+                          Column(
+                            children: [
+                              Text('عدد الخارجين'),
+                              Text('${eventStatsCubit.eventStatsModel?.outNumber}'),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                }),
+                const SizedBox(height: 20),
                 const Text("برجاء ادخال الرقم التعريفي"),
                 const SizedBox(height: 10),
                 CustomTextField(
@@ -62,6 +106,7 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                           zoneId: widget.zoneId,
                           id: idController.text,
                           eventId: widget.eventId);
+                      idController.clear();
                     }
                   },
                   controller: idController,

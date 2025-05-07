@@ -29,6 +29,6 @@ class CacheHelper {
 
   static Future<void> logOut() async {
   await  preferences.clear();
-    AppNavigation.navigateOffAll(const LoginScreen());
+    AppNavigation.navigateOffAll(  LoginScreen());
   }
 }

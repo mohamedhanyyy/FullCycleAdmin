@@ -59,7 +59,7 @@ class ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               const SizedBox(height: 16),
               GestureDetector(
                 onTap: () {
-                  AppNavigation.navigateReplacement(const LoginScreen());
+                  AppNavigation.navigateReplacement(  LoginScreen());
                 },
                 child: const Center(
                   child: Text(
