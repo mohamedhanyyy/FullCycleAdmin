@@ -9,6 +9,7 @@ import 'package:newflutter/shared/widgets/custom_loading_widget.dart';
 import 'package:newflutter/shared/widgets/custom_text_field.dart';
 
 import '../widgets/check_out_widget.dart';
+import '../widgets/logout_button.dart';
 
 class EventDetailsScreen extends StatefulWidget {
   const EventDetailsScreen(
@@ -42,15 +43,24 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
+        endDrawer: Drawer(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              SizedBox(height: 130),
+              CheckOutWidget(
+                zoneId: widget.zoneId,
+                eventId: widget.eventId,
+                id: idController.text,
+              ),
+              SizedBox(height: 20),
+              LogoutButton(),
+            ],
+          ),
+        ),
         appBar: AppBar(
           title: const Text('تفاصيل الفاعلية'),
-          actions: [
-            CheckOutWidget(
-              zoneId: widget.zoneId,
-              eventId: widget.eventId,
-              id: idController.text,
-            )
-          ],
+          actions: [],
         ),
         body: Form(
           key: formKey,
@@ -66,14 +76,12 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                     return CustomLoadingWidget();
                   }
                   return Card(
-
                     elevation: 6,
                     shape: RoundedRectangleBorder(
-                      borderRadius:BorderRadius.circular(10),
-                      side: BorderSide(
-                        color: AppColors.primaryColor.withValues(alpha: .2)
-                      )
-                    ),
+                        borderRadius: BorderRadius.circular(10),
+                        side: BorderSide(
+                            color:
+                                AppColors.primaryColor.withValues(alpha: .2))),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 30),
                       child: Row(
@@ -82,13 +90,15 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                           Column(
                             children: [
                               Text('عدد المشتركين'),
-                              Text('${eventStatsCubit.eventStatsModel?.inNumber}'),
+                              Text(
+                                  '${eventStatsCubit.eventStatsModel?.inNumber}'),
                             ],
                           ),
                           Column(
                             children: [
                               Text('عدد الخارجين'),
-                              Text('${eventStatsCubit.eventStatsModel?.outNumber}'),
+                              Text(
+                                  '${eventStatsCubit.eventStatsModel?.outNumber}'),
                             ],
                           ),
                         ],

@@ -29,12 +29,20 @@ class EventsScreenState extends State<EventsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      drawer: Drawer(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            SizedBox(height: 130),
+
+             LogoutButton(),
+          ],
+        ),
+      ),
       appBar: AppBar(
         centerTitle: true,
         title: const Text('الفعاليات'),
-        actions: [
-          LogoutButton(),
-        ],
+
       ),
       body: BlocBuilder<EventsCubit, BaseCubitState>(builder: (context, state) {
         if (state == BaseCubitState.done) {

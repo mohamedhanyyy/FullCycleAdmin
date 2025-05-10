@@ -23,6 +23,7 @@ class CheckOutCubit extends Cubit<BaseCubitState> {
       emit(BaseCubitState.done);
       CustomSnackBars.showSuccessToast(title: 'تم مغادرة إلي الفعالية بنجاح');
     } else {
+
       CustomSnackBars.showErrorToast(title: '${response?.data}');
 
       emit(BaseCubitState.error);

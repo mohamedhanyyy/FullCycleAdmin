@@ -7,6 +7,8 @@ import 'package:newflutter/modules/events/screens/event_details_screen.dart';
 import 'package:newflutter/services/navigation/navigation.dart';
 import 'package:newflutter/shared/widgets/custom_loading_widget.dart';
 
+import '../widgets/logout_button.dart';
+
 class ZonesSreen extends StatefulWidget {
   const ZonesSreen({super.key, required this.id});
   final int id;
@@ -30,14 +32,22 @@ class ZonesSreenState extends State<ZonesSreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
+        endDrawer: Drawer(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              SizedBox(height: 130),
+              LogoutButton(),
+            ],
+          ),
+        ),
         appBar: AppBar(
           centerTitle: true,
           title: const Text('الاحداث'),
-
         ),
-        body: BlocBuilder<EventZoneCubit, BaseCubitState>(builder: (context, state) {
+        body: BlocBuilder<EventZoneCubit, BaseCubitState>(
+            builder: (context, state) {
           if (state == BaseCubitState.done) {
-
             return ListView.builder(
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 itemBuilder: (context, index) {
@@ -45,7 +55,8 @@ class ZonesSreenState extends State<ZonesSreen> {
 
                   return GestureDetector(
                     onTap: () {
-                      AppNavigation.navigate(EventDetailsScreen(eventId: widget.id.toString(),zoneId: zone.id!));
+                      AppNavigation.navigate(EventDetailsScreen(
+                          eventId: widget.id.toString(), zoneId: zone.id!));
                     },
                     child: Container(
                       margin: const EdgeInsets.only(bottom: 20),
@@ -66,13 +77,14 @@ class ZonesSreenState extends State<ZonesSreen> {
                 itemCount: eventZoneCubit.zones.length);
           } else if (state == BaseCubitState.loading) {
             return const CustomLoadingWidget();
-          }
-          else if (state == BaseCubitState.error)
-            return Center(child: Padding(
+          } else if (state == BaseCubitState.error)
+            return Center(
+                child: Padding(
               padding: const EdgeInsets.only(bottom: 100),
-              child: Text('لا يوجد احداث لهذه الفعالية',style: TextStyle(
-                fontSize: 20
-              ),),
+              child: Text(
+                'لا يوجد احداث لهذه الفعالية',
+                style: TextStyle(fontSize: 20),
+              ),
             ));
           return const SizedBox.shrink();
         }),

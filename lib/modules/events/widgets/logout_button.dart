@@ -1,6 +1,7 @@
 import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:newflutter/services/shared_preferences/preferences_helper.dart';
+import 'package:newflutter/shared/widgets/custom_button.dart';
 
 import '../../../core/resources/colors.dart';
 
@@ -9,22 +10,27 @@ class LogoutButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return IconButton(onPressed: (){
-    AwesomeDialog(
-
-        title: 'تسجيل الخروج' ,
-        desc: 'هل انت متأكد من تسجيل الخروج' ,
-        btnOkText: 'نعم' ,
-        btnCancelText: 'لا' ,
-        btnCancelOnPress: (){
-          Navigator.pop(context);
+    return CustomElevatedButton(
+      color: Colors.red,
+        borderColor: Colors.red,
+        padding: 20,
+        onTap: () {
+          AwesomeDialog(
+                  title: 'تسجيل الخروج',
+                  desc: 'هل انت متأكد من تسجيل الخروج',
+                  btnOkText: 'نعم',
+                  btnCancelText: 'لا',
+                  btnCancelOnPress: () {
+                    Navigator.pop(context);
+                  },
+                  dialogType: DialogType.error,
+                  btnOkColor: AppColors.primaryColor,
+                  btnOkOnPress: () {
+                    CacheHelper.logOut();
+                  },
+                  context: context)
+              .show();
         },
-        dialogType: DialogType.error,
-        btnOkColor: AppColors.primaryColor,
-        btnOkOnPress: () {
-          CacheHelper.logOut();
-        }, context: context)
-    .show();
-    }, icon: Icon(Icons.logout,color: Colors.red,size: 30));
+        buttonText: 'تسجيل الخروج');
   }
 }
