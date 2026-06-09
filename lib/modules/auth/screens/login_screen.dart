@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:newflutter/core/extensions/string_extenstions.dart';
+import 'package:newflutter/modules/events/widgets/custom_drawer.dart';
 
 import '../../../core/cubit/base_cubit_state.dart';
 import '../../../shared/widgets/custom_button.dart';
@@ -21,6 +22,7 @@ class LoginScreen extends StatelessWidget {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
+        drawer: Drawer(child: CustomDrawer(hasLogout: false)),
         appBar: AppBar(
           title: const Padding(
             padding: EdgeInsets.symmetric(horizontal: 20),

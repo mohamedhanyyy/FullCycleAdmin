@@ -12,6 +12,9 @@
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
+	<key>NSCameraUsageDescription</key>
+    <string>We need camera access to scan QR codes</string>
+
 	<key>CFBundleName</key>
 	<string>newflutter</string>
 	<key>CFBundlePackageType</key>

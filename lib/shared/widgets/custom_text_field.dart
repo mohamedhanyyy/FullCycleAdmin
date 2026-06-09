@@ -12,6 +12,7 @@ class CustomTextField extends StatelessWidget {
   final Color? fillColor;
   final Color borderColor;
   final IconData? prefixIcon;
+  final FocusNode? focusNode;
   final double borderRadius;
   final double? hintFontSize;
   final IconData? suffixIcon;
@@ -26,6 +27,7 @@ class CustomTextField extends StatelessWidget {
     required this.controller,
     this.hintText,
     this.maxLines,
+    this.focusNode,
     this.borderRadius = 6,
     this.hintColor,
     this.hintFontSize,
@@ -45,6 +47,7 @@ class CustomTextField extends StatelessWidget {
     return TextFormField(
       maxLines: maxLines,
       onFieldSubmitted: onSubmit,
+      focusNode: focusNode,
       controller: controller,
       keyboardType: keyboardType,
       textInputAction: textInputAction,

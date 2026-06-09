@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class Palette {
-  static MaterialColor kToDark = MaterialColor(
+  static  final kToDark = MaterialColor(
     Colors.white.value,
     <int, Color>{
       50: Colors.white.withValues(alpha: 0.1),

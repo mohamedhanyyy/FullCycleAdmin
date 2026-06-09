@@ -1,5 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:newflutter/modules/events/screens/events_screen.dart';
+import 'package:newflutter/modules/events/screens/event_details_screen.dart';
 import '../../../core/cubit/base_cubit_state.dart';
 import '../../../services/navigation/navigation.dart';
 import '../../../services/shared_preferences/preferences_helper.dart';
@@ -14,11 +14,11 @@ class LoginCubit extends Cubit<BaseCubitState> {
     emit(BaseCubitState.loading);
     final response = await AuthRepo.login(number, otp);
     if (response.runtimeType == UserModel) {
-       CacheHelper.saveToken(token: '${response?.user?.apiToken}');
-      CacheHelper.saveRefreshToken(refreshToken: '${response?.user?.apiToken}');
+       CacheHelper.saveToken(token: '${response?.data?.authToken}');
+      CacheHelper.saveRefreshToken(refreshToken: '${response?.data?.refreshTokenId}');
       emit(BaseCubitState.done);
 
-      AppNavigation.navigateOffAll(const EventsScreen());
+      AppNavigation.navigateOffAll(const EventDetailsScreen());
 
     } else {
       emit(BaseCubitState.error);

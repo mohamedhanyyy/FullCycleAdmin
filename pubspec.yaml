@@ -1,6 +1,7 @@
 name: newflutter
 description: "A new Flutter project."
-version: 1.0.0+7
+version: 1.0.1+7
+
 environment:
   sdk: ^3.5.4
 dependencies:
@@ -14,6 +15,7 @@ dependencies:
   awesome_dialog: ^3.2.1
   shared_preferences: ^2.5.3
   pinput: ^5.0.1
+  qr_code_scanner_plus: ^2.0.10+1
 
 dev_dependencies:
   flutter_launcher_icons: "^0.14.3"
@@ -21,20 +23,17 @@ dev_dependencies:
 flutter_launcher_icons:
   android: "launcher_icon"
   ios: true
-  image_path: "assets/images/cycle.png"
+  image_path: "assets/images/checkin.png"
   min_sdk_android: 21
   flutter_test:
     sdk: flutter
   flutter_lints: ^4.0.0
 flutter:
   uses-material-design: true
-
-
   assets:
     - assets/images/
 
   fonts:
-
     - family: Cairo
       fonts:
         - asset: assets/fonts/Cairo-Regular.ttf

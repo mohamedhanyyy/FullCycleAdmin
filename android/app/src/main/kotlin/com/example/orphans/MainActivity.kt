@@ -1,4 +1,4 @@
-package com.abdallah.fullcycle
+package com.abdallah.checkin
 
 import io.flutter.embedding.android.FlutterActivity
 

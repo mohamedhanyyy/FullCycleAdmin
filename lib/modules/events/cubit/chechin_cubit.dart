@@ -6,34 +6,33 @@ import '../../../core/cubit/base_cubit_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../services/dio_helper/dio_helper.dart';
+import '../../../services/shared_preferences/preferences_helper.dart';
 
 class CheckinCubit extends Cubit<BaseCubitState> {
   CheckinCubit() : super(BaseCubitState.initial);
 
-  EventDetailsModel ? eventDetailsModel;
+  EventDetailsModel? eventDetailsModel;
 
-  Future<void> checkIn({required String id,required String eventId,required int zoneId}) async {
+  Future<void> checkIn({required String id}) async {
     emit(BaseCubitState.loading);
-    final response = await DioHelper.postData(url: EndPoints.checkIn,data: {
-      'eventId':eventId,
-      "id":id,
-      'ZoneId':zoneId
-    });
+    final response = await DioHelper.postData(
+        url: "${CacheHelper.url}${EndPoints.checkIn}",
+        data: {"visitorNationalId": id});
     if (response?.statusCode == 200) {
-      eventDetailsModel=EventDetailsModel.fromJson(response?.data);
+      eventDetailsModel = EventDetailsModel.fromJson(response?.data);
       emit(BaseCubitState.done);
-      CustomSnackBars.showSuccessToast(title: 'تم الانضمام إلي الفعالية بنجاح');
+      CustomSnackBars.showSuccessToast(title: 'تم تسجيل الدخول بنجاح');
     } else {
-
-      eventDetailsModel=null;
-      CustomSnackBars.showErrorToast(title: '${response?.data}');
-
+      eventDetailsModel = null;
       emit(BaseCubitState.error);
+      if (response?.statusCode == 401 || response?.statusCode == 422) {
+        CacheHelper.logOut();
+      }
     }
-
   }
-  void deleteEvent(){
-    eventDetailsModel=null;
+
+  void deleteEvent() {
+    eventDetailsModel = null;
     emit(BaseCubitState.initial);
   }
 }

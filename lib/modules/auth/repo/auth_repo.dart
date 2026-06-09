@@ -1,4 +1,3 @@
-import 'dart:io';
 
 import 'package:dio/dio.dart';
 import '../../../core/const/api_consts.dart';
@@ -10,9 +9,9 @@ import '../../../shared/widgets/custom_snack_bar.dart';
 
 class AuthRepo {
   static Future<Response?> sendOtp(String number) async {
-    final response = await DioHelper.postData(url: EndPoints.sendOTP, data: {
+    final response = await DioHelper.postData(url:  "${CacheHelper.url}${EndPoints.sendOTP}", data: {
       'nationalId': number,
-      'userCategory': 0,
+      'userCategory': 1,
     });
     if (response?.statusCode == 200) {
       CustomSnackBars.showSuccessToast(title: 'تم إرسال رمز التحقق بنجاح');
@@ -24,12 +23,9 @@ class AuthRepo {
   }
 
   static Future<UserModel?> login(String nationalId, String otp) async {
-    final response = await DioHelper.postData(url: EndPoints.login, data: {
+    final response = await DioHelper.postData(url: "${CacheHelper.url}${EndPoints.login}", data: {
       'nationalId': nationalId,
       'otp': otp,
-      "firebase_token": "data",
-      // "firebase_token":await FirebaseMessaging.instance.getToken(),
-      "device_name": Platform.isIOS ? 'ios' : 'android',
     });
     if (response?.statusCode == 200) {
       CustomSnackBars.showSuccessToast(title: 'تم تسجيل الدخول بنجاح');
@@ -42,7 +38,7 @@ class AuthRepo {
 
   static generateNewToken() async {
     final response =
-        await DioHelper.postData(url: EndPoints.refreshToken, data: {
+        await DioHelper.postData(url:  "${CacheHelper.url}${EndPoints.refreshToken}", data: {
       'ExpiredToken': CacheHelper.getToken,
       'refreshTokenId': CacheHelper.getRefreshToken,
     });
